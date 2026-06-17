@@ -149,8 +149,8 @@ export function TeachablePanel({ onJump, onDuck }: TeachablePanelProps) {
 
       // Auto-assign smart default actions based on label names
       const lowercaseLabels = labels.map((l: string) => l.toLowerCase());
-      
-      const jumpIdx = lowercaseLabels.findIndex((l: string) => 
+
+      const jumpIdx = lowercaseLabels.findIndex((l: string) =>
         l.includes('jump') || l.includes('up') || l.includes('raise') || l.includes('lift') || l.includes('wave')
       );
       if (jumpIdx !== -1) {
@@ -159,7 +159,7 @@ export function TeachablePanel({ onJump, onDuck }: TeachablePanelProps) {
         setJumpClass(labels[1]); // Fallback: assign second class
       }
 
-      const duckIdx = lowercaseLabels.findIndex((l: string) => 
+      const duckIdx = lowercaseLabels.findIndex((l: string) =>
         l.includes('duck') || l.includes('crouch') || l.includes('down') || l.includes('lower') || l.includes('squat')
       );
       if (duckIdx !== -1) {
@@ -289,7 +289,7 @@ export function TeachablePanel({ onJump, onDuck }: TeachablePanelProps) {
 
   return (
     <div className="w-full bg-slate-900 border-2 border-slate-800 rounded-xl p-4 md:p-6 shadow-2xl flex flex-col gap-6">
-      
+
       {/* Title Header */}
       <div className="flex items-center gap-3">
         <div className="w-10 h-10 rounded-lg flex items-center justify-center bg-cyan-500/10 text-cyan-400">
@@ -322,7 +322,7 @@ export function TeachablePanel({ onJump, onDuck }: TeachablePanelProps) {
               placeholder="e.g. https://teachablemachine.withgoogle.com/models/o87YMyD8x/"
               className="flex-1 px-3 py-2 font-mono text-xs bg-slate-900 border border-slate-700 rounded-md text-slate-100 focus:outline-none focus:border-cyan-500 placeholder-slate-600"
             />
-            
+
             <button
               onClick={handleLoadModel}
               disabled={isModelLoading}
@@ -375,7 +375,7 @@ export function TeachablePanel({ onJump, onDuck }: TeachablePanelProps) {
 
       {/* STEP 2: WEBCAM FEED SCANNER */}
       <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-        
+
         {/* Left webcam monitor box */}
         <div className="flex flex-col gap-4">
           <div className="flex items-center gap-2">
@@ -387,7 +387,7 @@ export function TeachablePanel({ onJump, onDuck }: TeachablePanelProps) {
 
           {/* Web camera box wrapper */}
           <div className="relative aspect-video w-full rounded-lg bg-slate-950 border border-slate-800 overflow-hidden flex items-center justify-center group/cam">
-            
+
             <video
               ref={videoRef}
               autoPlay
@@ -423,11 +423,10 @@ export function TeachablePanel({ onJump, onDuck }: TeachablePanelProps) {
           <div className="flex flex-col gap-3">
             <button
               onClick={handleCameraToggle}
-              className={`w-full py-2 font-sans font-semibold text-xs rounded-md transition flex items-center justify-center gap-2 ${
-                isCameraActive
+              className={`w-full py-2 font-sans font-semibold text-xs rounded-md transition flex items-center justify-center gap-2 ${isCameraActive
                   ? 'bg-red-900/40 hover:bg-red-900/60 text-red-300 border border-red-800/40'
                   : 'bg-emerald-600 hover:bg-emerald-500 text-white'
-              }`}
+                }`}
             >
               <Camera className="w-3.5 h-3.5" />
               {isCameraActive ? 'Stop Webcam' : 'Start Webcam'}
@@ -568,7 +567,7 @@ export function TeachablePanel({ onJump, onDuck }: TeachablePanelProps) {
                   <span className="text-[10px] font-mono text-slate-400 block uppercase tracking-wider">
                     Model Confidence Output:
                   </span>
-                  
+
                   {predictions.length === 0 ? (
                     <div className="text-[11px] font-mono text-slate-600 py-1 italic">
                       {isCameraActive ? 'Analyzing frames, waiting for stream feeds...' : 'Press Start Webcam to scan probabilities.'}
@@ -577,8 +576,8 @@ export function TeachablePanel({ onJump, onDuck }: TeachablePanelProps) {
                     <div className="flex flex-col gap-2">
                       {predictions.map((p) => {
                         const isActive = p.className === jumpClass && activeAction === 'JUMP' ||
-                                        p.className === duckClass && activeAction === 'DUCK';
-                        
+                          p.className === duckClass && activeAction === 'DUCK';
+
                         return (
                           <div key={p.className} className="flex flex-col gap-0.5">
                             <div className="flex items-center justify-between text-[10px] font-mono">
@@ -591,9 +590,8 @@ export function TeachablePanel({ onJump, onDuck }: TeachablePanelProps) {
                             </div>
                             <div className="w-full bg-slate-900 border border-slate-800/80 rounded-full h-2 overflow-hidden flex">
                               <div
-                                className={`h-full rounded-full transition-all duration-75 ${
-                                  isActive ? 'bg-cyan-400 shadow-md shadow-cyan-500/50' : 'bg-slate-700'
-                                }`}
+                                className={`h-full rounded-full transition-all duration-75 ${isActive ? 'bg-cyan-400 shadow-md shadow-cyan-500/50' : 'bg-slate-700'
+                                  }`}
                                 style={{ width: `${Math.round(p.probability * 100)}%` }}
                               />
                             </div>
@@ -605,7 +603,7 @@ export function TeachablePanel({ onJump, onDuck }: TeachablePanelProps) {
                 </div>
               </div>
             )}
-            
+
             {/* Status light block footer */}
             <div className="border-t border-slate-800/75 pt-3 flex items-center justify-between text-[10px] font-mono">
               <span className="text-slate-500">Controller Link:</span>
